@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Federico Lemaire",
-  description: "Personal portfolio of Federico Lemaire, a senior frontend engineer.",
+  description:
+    "Federico Lemaire — Lead Developer at ELSA Consulting (HIT Sales) and CTO & Co-Founder of QueComentan. Former senior frontend engineer at 23andMe.",
 };
 
 export default function RootLayout({

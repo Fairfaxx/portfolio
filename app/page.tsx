@@ -16,29 +16,66 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-const projects = [
+type Project = {
+  title: string;
+  eyebrow: string;
+  description: string;
+  tags: string[];
+  impact: string[];
+  href?: string;
+  linkLabel?: string;
+};
+
+const projects: Project[] = [
+  {
+    title: 'HIT Sales — Lead Developer',
+    eyebrow: 'Jan 2025–Present · Full-time · ELSA Consulting',
+    description:
+      'Lead developer for HIT Sales, ELSA Consulting’s B2B sales-automation product. After 7+ years as a senior frontend engineer, I apply that judgment to directing an AI-agent squad instead of writing the code myself.',
+    tags: [
+      'AI Agents',
+      'Claude Code',
+      'Product Direction',
+      'Next.js',
+      'TypeScript',
+      'Delivery',
+    ],
+    impact: [
+      'Set squad priorities (max 4 active fronts), run the weekly priorities session, and own the squad’s metrics',
+      'Direct a chain of agents: an AI chief of staff, a Claude Code tech lead, and 12+ coding agents building in parallel. I verify everything that ships',
+      'Turn product definitions from leadership into scoped tickets with acceptance criteria, and push blocked decisions until they close',
+      'Review every pull request in code and on a preview, then authorize each merge, deploy, and production check',
+      'Triage client-reported bugs, reproduce them myself (including read-only production queries), and decide severity and routing',
+      'Took dynamic variables for AI-generated sales copy from discovery to 32 stories / 129 points, with the squad building the same day and local verification suites passing',
+      'Closed a client CSV export cycle: merge to main, deploy, and 1,897 test files green in CI',
+      'Kept the squad productive through a repo migration freeze, verifying 7 work chats one by one before the cut',
+    ],
+  },
+  {
+    title: 'QueComentan — CTO & Co-Founder',
+    eyebrow: 'Nov 2026–Present',
+    description:
+      'Co-founder and CTO of QueComentan, a platform for local businesses to manage Google reviews from WhatsApp. I own technical direction, from architecture to day-to-day engineering priorities.',
+    href: 'https://quecomentan.com/',
+    linkLabel: 'quecomentan.com',
+    tags: ['SaaS', 'AI Agent', 'WhatsApp', 'Google Reviews', 'Product'],
+    impact: [
+      'Chisme, a personalized agent, delivers review alerts, suggested replies, and weekly summaries in WhatsApp — no extra app to install',
+      'Merchants follow their own Google reviews and the places they compete with, then decide what to improve from the same chat',
+      'Built for restaurants, cafés, spas, salons, hotels, and local services, with offices in Mexico, Argentina, Spain, Colombia, and Chile',
+    ],
+  },
   {
     title: '23andMe — Senior Frontend Engineer',
-    eyebrow: '2025–Present · Remote',
+    eyebrow: 'Jan 2025–Apr 2026 · Remote',
     description:
-      'Worked on frontend delivery across high-impact growth funnels and product pages. Built end-to-end customer journeys (discovery → purchase) with Next.js and React, partnering closely with the Marketing Director on promotions and experimentation.',
+      'Owned frontend delivery across high-impact growth funnels and product pages. Built end-to-end customer journeys (discovery → purchase) with Next.js and React, partnering closely with the Marketing Director on promotions and experimentation.',
     tags: ['Next.js', 'React', 'TypeScript', 'A/B Testing', 'i18n', 'a11y'],
     impact: [
       'Collaborated directly with the Marketing Director to launch promotions and A/B tests across growth and purchase funnels',
       'Helped drive the migration from Django to Next.js, improving maintainability and iteration speed',
       'Implemented time-sensitive, multi-locale promotions with feature flags during high-traffic periods',
       'Improved performance, accessibility (WCAG), and localization (i18n) across product and campaign pages',
-    ],
-  },
-  {
-    title: 'ELSA Consulting — Investor & Tech Advisor',
-    eyebrow: '2025–Present',
-    description:
-      'Advising on product strategy, technical decisions, and scalable architectures for early-stage initiatives.',
-    tags: ['Advisory', 'Product Strategy', 'Architecture'],
-    impact: [
-      'Guiding technical direction and product decisions',
-      'Supporting scalable architecture design',
     ],
   },
   {
@@ -114,8 +151,8 @@ const strengths = [
   },
   {
     icon: <Sparkles className="h-5 w-5" />,
-    title: 'AI-driven development workflow',
-    text: 'I use AI tools pragmatically to plan work, generate implementation paths, review edge cases, and speed up delivery without losing ownership of the code.',
+    title: 'AI squads, verified by me',
+    text: 'I direct a chain of agents — chief of staff, a Claude Code tech lead, and 12+ coding agents — then review every pull request, deploy, and production check before it counts as shipped.',
   },
 ];
 
@@ -133,7 +170,7 @@ const stack = [
   'GitHub',
   'Figma',
   'Jira',
-  'Codex',
+  'Claude Code',
   'Cursor',
 ];
 
@@ -180,18 +217,19 @@ export default function FefePortfolioLanding() {
         >
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#f4f0e8]/15 bg-[#f4f0e8]/5 px-4 py-2 text-sm text-[#f4f0e8]/70 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-lime-300" />
-            Senior Frontend Engineer · React · Next.js · TypeScript
+            Lead Developer · HIT Sales · AI-native delivery
           </div>
 
           <h1 className="max-w-5xl text-6xl font-semibold leading-[0.9] tracking-[-0.08em] text-[#f7f2e8] md:text-8xl lg:text-[8.5rem]">
-            I build polished web products that move business metrics.
+            I direct AI squads that ship production software.
           </h1>
 
           <p className="mt-8 max-w-2xl text-lg leading-8 text-[#f4f0e8]/70 md:text-xl">
-            Frontend engineer from Buenos Aires focused on building
-            high-quality, scalable web interfaces. I ship production-grade React
-            and Next.js experiences across growth, commerce, dashboards, AI
-            products, and client-facing SaaS.
+            Lead Developer at ELSA Consulting, building HIT Sales full-time.
+            Seven-plus years as a senior frontend engineer (React, Next.js,
+            TypeScript, formerly 23andMe). I set direction, scope the work, and
+            verify everything an agent squad ships. Co-founder and CTO of
+            QueComentan.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -239,7 +277,7 @@ export default function FefePortfolioLanding() {
               {[
                 ['Location', 'Buenos Aires, Argentina'],
                 ['Experience', '7+ years building web products'],
-                ['Current focus', 'Frontend, AI workflows, B2B SaaS'],
+                ['Current focus', 'HIT Sales and QueComentan'],
                 ['Best fit', 'High-ownership product teams'],
               ].map(([label, value]) => (
                 <div key={label} className="border-t border-[#f4f0e8]/10 pt-4">
@@ -320,6 +358,17 @@ export default function FefePortfolioLanding() {
                     {project.title}
                   </h3>
                 </div>
+                {project.href ? (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-lime-300"
+                  >
+                    {project.linkLabel ?? 'Visit'}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ) : null}
                 <div className="mt-10 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
@@ -376,10 +425,10 @@ export default function FefePortfolioLanding() {
           <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-end">
             <div>
               <p className="font-mono text-sm uppercase tracking-[0.32em] text-[#0f0f0d]/50">
-                Available for selected roles & projects
+                HIT Sales · QueComentan
               </p>
               <h2 className="mt-5 max-w-3xl text-5xl font-semibold leading-none tracking-[-0.07em] md:text-7xl">
-                Looking for a high-ownership frontend engineer?
+                Shipping HIT Sales and QueComentan.
               </h2>
             </div>
             <div className="space-y-3">
