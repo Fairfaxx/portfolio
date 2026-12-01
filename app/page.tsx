@@ -47,7 +47,6 @@ const projects: Project[] = [
       'Inspect code changes while coding agents handle pull-request reviews',
       'Triage client-reported bugs, reproduce them myself (including read-only production queries), and decide severity and routing',
       'Drive each task from discovery through feature definition, user stories, story-point and ETA estimates, development, agent-led code review, and production release',
-      'Closed a client CSV export cycle: merge to main, deploy, and 1,897 test files green in CI',
       'Kept the squad productive through a repo migration freeze, verifying 7 work chats one by one before the cut',
     ],
   },
